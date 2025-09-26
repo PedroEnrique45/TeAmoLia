@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te amo princesa Lia</title>
+    <style>
+        /* --- ESTILOS CSS --- */
+        body {
+            font-family: 'Georgia', serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #fce4ec; /* Rosa muy claro */
+            color: #4a148c; /* Morado oscuro */
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            color: #880e4f; /* Rojo oscuro de disculpa */
+            margin-bottom: 5px;
+        }
+
+        #container {
+            padding: 30px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 80%;
+            transition: all 0.5s ease-in-out;
+        }
+
+        /* Contenedor del Corazón (usando Flexbox para posicionar las piezas) */
+        #heart-area {
+            position: relative;
+            width: 300px;
+            height: 270px;
+            margin: 40px auto;
+            transform: rotate(-45deg); /* Gira el contenedor para formar el corazón */
+        }
+
+        .piece {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #bdbdbd; /* Color gris de "roto" */
+            cursor: pointer;
+            transition: all 0.5s ease-in-out, background-color 1s;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .piece:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        /* Posiciones para formar el corazón */
+        #piece1 {
+            top: 0;
+            left: 0;
+            border-radius: 50% 50% 0 50%;
+        }
+        #piece2 {
+            top: 0;
+            right: 0;
+            border-radius: 50% 50% 50% 0;
+        }
+        #piece3 {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 212px; /* Base más ancha */
+            height: 106px; /* Base más corta */
+            border-radius: 0 0 50% 50%;
+            z-index: -1; /* Detrás de las otras dos piezas */
+        }
+        
+        /* ESTADOS DE REPARACIÓN */
+        .repaired-1 { background-color: #e91e63 !important; } /* Rojo Vibrante */
+        .repaired-2 { background-color: #ff80ab !important; } /* Rosado Suave */
+        .repaired-3 { 
+            background-color: #ffffff !important; 
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), inset 0 0 5px rgba(0, 0, 0, 0.1);
+        } /* Blanco Brillante */
+
+        /* VENTANAS MODALES/RETOS */
+        .challenge {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none; /* Empieza oculto */
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .challenge-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            text-align: left;
+        }
+        
+        button {
+            background-color: #880e4f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover { background-color: #c51162; }
+        
+        /* MENSAJE FINAL */
+        #final-message-container {
+            display: none;
+            margin-top: 20px;
+            padding: 30px;
+            background: #fff3e0;
+            border: 2px solid #ffcc80;
+            border-radius: 10px;
+            animation: fadeIn 2s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <h1>Te amo bastante, perdón por no notar tus pequeñas muestras de amor</h1>
+        <p>Hola, **Lia**. Quiero demostrarte lo mucho que te quiero. Necesito que me ayudes a armar este corazón para poder decirtelo.</p>
+
+        <div id="heart-area">
+            <div class="piece" id="piece1"></div>
+            <div class="piece" id="piece2"></div>
+            <div class="piece" id="piece3"></div>
+        </div>
+
+        <p id="status-text">Haz click en las piezas grises para comenzar a repararlas.</p>
+
+        <div id="final-message-container">
+            <h2>¡❤️ Corazón Completo! ❤️</h2>
+            <p id="final-message"></p>
+            <button onclick="alert('¡Abrazo virtual recibido! Gracias por darme una oportunidad.');">¡Dame un Beso Virtual!</button>
+        </div>
+    </div>
+
+    <div id="challenge1" class="challenge" onclick="closeChallenge(1)">
+        <div class="challenge-content" onclick="event.stopPropagation()">
+            <h3>Pieza 1: El Recuerdo 🧠</h3>
+            <p>Para encajar esta pieza, recuerda ese **momento favorito y especial** que vivimos juntos. ¡Espero que sea el mismo que tengo yo!</p>
+            <input type="text" id="memory-input" placeholder="Ej: Café, Playa, Risa...">
+            <button onclick="completeChallenge1()">Verificar y Reparar</button>
+        </div>
+    </div>
+
+    <div id="challenge2" class="challenge" onclick="closeChallenge(2)">
+        <div class="challenge-content" onclick="event.stopPropagation()">
+            <h3>Pieza 2: El "Te Quiero" (Sinceridad) 🖐️</h3>
+            <p>El perdón requiere esfuerzo. Presiona el botón **5 veces** para demostrar la sinceridad de este pedido de disculpas.</p>
+            <p>Clics restantes: <span id="click-count">5</span></p>
+            <button id="click-button" onclick="handleChallenge2Click()">¡Lo Siento!</button>
+        </div>
+    </div>
+
+    <div id="challenge3" class="challenge" onclick="closeChallenge(3)">
+        <div class="challenge-content" onclick="event.stopPropagation()">
+            <h3>Pieza 3: La Promesa de Confianza 🙏</h3>
+            <p>Esta es la pieza más importante. La promesa se basa en si tú me crees. Responde con tu corazón:</p>
+            <p> **¿Crees que de verdad lo siento?**</p>
+            <button onclick="completeChallenge3(true)">Sí, lo creo.</button>
+            <button onclick="completeChallenge3(false)">Aún no.</button>
+        </div>
+    </div>
+
+
+    <script>
+        // --- CÓDIGO JAVASCRIPT ---
+
+        // SIMULACIÓN DEL ESTADO DE JAVA (BACKEND)
+        let heartState = {
+            piece1Repaired: false,
+            piece2Repaired: false,
+            piece3Repaired: false
+        };
+
+        // Simula la obtención del mensaje final (como lo haría el endpoint /final-message)
+        const FINAL_MESSAGE_TEXT = "❤️ **Espero que te haya gustado este pequeño detalle amor. **Te Amo.** (Pitter)";
+
+        // ASIGNACIÓN DE EVENTOS A LAS PIEZAS
+        document.getElementById('piece1').addEventListener('click', () => openChallenge(1));
+        document.getElementById('piece2').addEventListener('click', () => openChallenge(2));
+        document.getElementById('piece3').addEventListener('click', () => openChallenge(3));
+
+
+        function openChallenge(id) {
+            // No abrir si ya está reparada
+            if (heartState[`piece${id}Repaired`]) {
+                document.getElementById('status-text').textContent = `La Pieza ${id} ya está reparada. ¡Busca la siguiente!`;
+                return;
+            }
+            document.getElementById(`challenge${id}`).style.display = 'flex';
+        }
+
+        function closeChallenge(id) {
+            document.getElementById(`challenge${id}`).style.display = 'none';
+        }
+
+        function checkCompletion() {
+            if (heartState.piece1Repaired && heartState.piece2Repaired && heartState.piece3Repaired) {
+                document.getElementById('status-text').textContent = "¡El corazón está COMPLETO! ❤️";
+                document.getElementById('final-message').innerHTML = FINAL_MESSAGE_TEXT;
+                document.getElementById('final-message-container').style.display = 'block';
+            } else {
+                document.getElementById('status-text').textContent = "¡Muy bien! ¡Faltan piezas por reparar! Sigue haciendo click.";
+            }
+        }
+
+        function repairPiece(id) {
+            const pieceElement = document.getElementById(`piece${id}`);
+            pieceElement.classList.add(`repaired-${id}`); // Aplica el color
+            pieceElement.style.cursor = 'default';
+            heartState[`piece${id}Repaired`] = true; // Actualiza el estado
+            checkCompletion();
+        }
+
+        // --- LÓGICA DE RETOS ---
+
+        // Reto 1: El Recuerdo
+        function completeChallenge1() {
+            const memory = document.getElementById('memory-input').value.trim();
+            if (memory.length > 2) {
+                // Simulación de llamada POST a /api/apology/repair/1
+                repairPiece(1);
+                closeChallenge(1);
+            } else {
+                alert("Por favor, escribe un recuerdo sincero.");
+            }
+        }
+
+        // Reto 2: El "Te Quiero"
+        let clicksRemaining = 5;
+
+        function handleChallenge2Click() {
+            if (clicksRemaining > 1) {
+                clicksRemaining--;
+                document.getElementById('click-count').textContent = clicksRemaining;
+            } else if (clicksRemaining === 1) {
+                // Simulación de llamada POST a /api/apology/repair/2
+                repairPiece(2);
+                document.getElementById('click-count').textContent = 0;
+                document.getElementById('click-button').textContent = "¡Reparada!";
+                document.getElementById('click-button').disabled = true;
+                setTimeout(() => closeChallenge(2), 1000);
+            }
+        }
+
+        // Reto 3: La Promesa
+        function completeChallenge3(believes) {
+            if (believes) {
+                // Simulación de llamada POST a /api/apology/repair/3 con 'true'
+                repairPiece(3);
+                closeChallenge(3);
+            } else {
+                alert("Entiendo. Vuelve cuando sientas que sí puedes creer en mi promesa.");
+                closeChallenge(3);
+            }
+        }
+
+        // Inicializa el estado visual al cargar
+        checkCompletion();
+    </script>
+
+</body>
+</html>
